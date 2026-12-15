@@ -1,20 +1,21 @@
 package com.svi.controller;
 
-import com.svi.dto.request.UpdatePlayerRequest;
-import com.svi.dto.response.PlayerResponse;
-import com.svi.dto.response.UpdatePlayerResponse;
 import com.svi.service.PlayerService;
+import com.svi.utils.Pagination;
 
 import javax.inject.Inject;
-import javax.validation.Valid;
-import javax.ws.rs.*;
+import javax.ws.rs.GET;
+import javax.ws.rs.Path;
+import javax.ws.rs.PathParam;
+import javax.ws.rs.Produces;
+import javax.ws.rs.QueryParam;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
 @Path("/v1/players")
 public class PlayerController {
 
-    PlayerService playerService;
+    private final PlayerService playerService;
 
     @Inject
     public PlayerController(PlayerService playerService) {
@@ -22,20 +23,13 @@ public class PlayerController {
     }
 
     @GET
-    @Path("{playerName}")
+    @Path("/{playerid}/games")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response getPlayer(@PathParam("playerName") String playerName) {
-        PlayerResponse response = playerService.getPlayer(playerName);
-        return Response.status(200).entity(response).build();
+    public Response getGames(@PathParam("playerid") String playerid,
+                             @QueryParam("page") String page,
+                             @QueryParam("size") String size) {
+        return Response.status(200)
+                .entity(playerService.getGames(playerid, Pagination.page(page), Pagination.size(size)))
+                .build();
     }
-
-    @PUT
-    @Produces(MediaType.APPLICATION_JSON)
-    @Consumes(MediaType.APPLICATION_JSON)
-    public  Response updatePlayer(@Valid UpdatePlayerRequest request) {
-        UpdatePlayerResponse response = playerService.updatePlayer(request);
-        return  Response.status(200).entity(response).build();
-
-    }
-
 }

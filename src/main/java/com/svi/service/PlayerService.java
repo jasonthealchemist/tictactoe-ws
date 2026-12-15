@@ -1,16 +1,9 @@
 package com.svi.service;
 
-import com.svi.dto.request.UpdatePlayerRequest;
-import com.svi.dto.response.ApiResponse;
-import com.svi.dto.response.PlayerResponse;
-import com.svi.dto.response.UpdatePlayerResponse;
-
-import java.util.List;
+import com.svi.dto.response.GameSummaryResponse;
+import com.svi.dto.response.ListResponse;
 
 public interface PlayerService {
 
-    PlayerResponse getPlayer(String playerName);
-
-    UpdatePlayerResponse updatePlayer(UpdatePlayerRequest updatePlayerRequest);
-
+    ListResponse<GameSummaryResponse> getGames(String playerid, int page, int size);
 }

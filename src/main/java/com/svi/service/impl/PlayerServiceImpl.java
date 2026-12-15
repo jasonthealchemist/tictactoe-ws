@@ -1,32 +1,61 @@
 package com.svi.service.impl;
 
-import com.svi.dto.request.UpdatePlayerRequest;
-import com.svi.dto.response.PlayerResponse;
-import com.svi.dto.response.UpdatePlayerResponse;
+import com.svi.constant.ErrorMessages;
+import com.svi.dto.response.GameSummaryResponse;
+import com.svi.dto.response.ListResponse;
+import com.svi.dto.response.MetadataResponse;
+import com.svi.exceptions.RecordNotFoundException;
+import com.svi.mapper.GameMapper;
+import com.svi.model.GameMove;
+import com.svi.repository.GameRepository;
+import com.svi.repository.PlayerRepository;
 import com.svi.service.PlayerService;
 
 import javax.enterprise.context.ApplicationScoped;
-import javax.servlet.ServletContext;
-import javax.ws.rs.core.Context;
+import javax.inject.Inject;
+import java.util.ArrayList;
+import java.util.List;
 
 @ApplicationScoped
 public class PlayerServiceImpl implements PlayerService {
 
+    @Inject
+    private PlayerRepository playerRepository;
 
+    @Inject
+    private GameRepository gameRepository;
 
     @Override
-    public PlayerResponse getPlayer(String playerName) {
-        String logicName =  "This is the playerName = " + playerName;
+    public ListResponse<GameSummaryResponse> getGames(String playerid, int page, int size) {
+        List<String> gameIds = playerRepository.findGameIds(playerid); // 404 if no player file
+        int total = gameIds.size();
+        int totalPages = (total + size - 1) / size;
+        long from = (long) (page - 1) * size;
 
-        return new PlayerResponse(logicName);
+        // newest game first; gameNumber is the game's position in the player's file (1, 2, 3, ...)
+        List<GameSummaryResponse> list = new ArrayList<>();
+        for (int i = 0; i < size; i++) {
+            long index = total - 1 - (from + i);
+            if (index < 0) {
+                break;
+            }
+            list.add(summarize(gameIds.get((int) index), (int) index + 1));
+        }
+
+        MetadataResponse metadata = new MetadataResponse(page, size, total, totalPages);
+        return new ListResponse<>(list, metadata, ErrorMessages.RECORDS_FOUND);
     }
 
-    @Override
-    public UpdatePlayerResponse updatePlayer(UpdatePlayerRequest updatePlayerRequest) {
-
-        String originalName = "Original Name: " + updatePlayerRequest.getPlayerName();
-        String updatedName = "Updated Name: updatedName";
-
-        return new UpdatePlayerResponse(originalName, updatedName);
+    private GameSummaryResponse summarize(String gameid, int gameNumber) {
+        try {
+            List<GameMove> moves = gameRepository.findMoves(gameid);
+            return GameMapper.toSummary(gameid, gameNumber, moves);
+        } catch (RecordNotFoundException e) {
+            // the game file was deleted while the app was running: still list the game
+            GameSummaryResponse s = new GameSummaryResponse();
+            s.setGameid(gameid);
+            s.setGameNumber(gameNumber);
+            return s;
+        }
     }
 }

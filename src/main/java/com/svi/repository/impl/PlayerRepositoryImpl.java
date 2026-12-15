@@ -1,16 +1,15 @@
 package com.svi.repository.impl;
 
 import com.svi.config.AppConfig;
-import com.svi.exceptions.StorageException;
+import com.svi.exceptions.RecordNotFoundException;
 import com.svi.repository.PlayerRepository;
 import com.svi.utils.RecordFiles;
 
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 @ApplicationScoped
 public class PlayerRepositoryImpl implements PlayerRepository {
@@ -22,16 +21,27 @@ public class PlayerRepositoryImpl implements PlayerRepository {
     public synchronized void addGameIfAbsent(String playerid, String gameid) {
         Path file = RecordFiles.resolve(appConfig.getRecordsPath(), playerid);
         try {
-            if (Files.exists(file)) {
-                for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
-                    if (line.trim().equals(gameid)) {
-                        return; // already listed, every move of the game hits this path
-                    }
+            for (String id : findGameIds(playerid)) {
+                if (id.equals(gameid)) {
+                    return; // already listed; every move of the game hits this path
                 }
             }
-        } catch (IOException e) {
-            throw new StorageException("Could not read " + file);
+        } catch (RecordNotFoundException e) {
+            // new player: the file is created below
         }
         RecordFiles.appendLine(file, gameid);
+    }
+
+    @Override
+    public synchronized List<String> findGameIds(String playerid) {
+        Path file = RecordFiles.resolve(appConfig.getRecordsPath(), playerid);
+        List<String> ids = new ArrayList<>();
+        for (String line : RecordFiles.readLines(file)) {
+            String id = line.trim();
+            if (!id.isEmpty()) {
+                ids.add(id);
+            }
+        }
+        return ids;
     }
 }
