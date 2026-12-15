@@ -6,6 +6,6 @@ public class ErrorMessages {
 
     }
 
-    public static String PLAYER_NOT_FOUND = "Player with id = %s is not found";
+    public static final String PLAYER_NOT_FOUND = "Player with id = %s is not found";
 
 }
