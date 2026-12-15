@@ -1,17 +1,45 @@
 package com.svi.config;
 
+import javax.inject.Inject;
 import javax.servlet.ServletContext;
 import javax.servlet.ServletContextEvent;
 import javax.servlet.ServletContextListener;
 import javax.servlet.annotation.WebListener;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 @WebListener
 public class ContextInitializer implements ServletContextListener {
+
+    private static final Logger LOGGER = Logger.getLogger(ContextInitializer.class.getName());
+    private static final String HISTORY_PATH_PARAM = "game.history.path";
+    private static final String DEFAULT_PATH = "records";
+
+    @Inject
+    private AppConfig appConfig;
 
     @Override
     public void contextInitialized(ServletContextEvent sce) {
         ServletContext context = sce.getServletContext();
         context.setAttribute("startupTime", System.currentTimeMillis());
+
+        String configured = context.getInitParameter(HISTORY_PATH_PARAM);
+        if (configured == null || configured.trim().isEmpty()) {
+            configured = DEFAULT_PATH;
+        }
+
+        Path recordsPath = Paths.get(configured.trim()).toAbsolutePath().normalize();
+        try {
+            Files.createDirectories(recordsPath);
+        } catch (IOException e) {
+            LOGGER.log(Level.WARNING, "Could not create records folder " + recordsPath, e);
+        }
+        appConfig.setRecordsPath(recordsPath);
+        LOGGER.info("Records folder: " + recordsPath);
     }
 
     @Override
