@@ -1,4 +1,10 @@
 package com.svi.dto.response;
 
-public class ApiResponse {
+import java.util.List;
+
+public class ApiResponse <T>{
+
+    private List<T> data;
+
+
 }
