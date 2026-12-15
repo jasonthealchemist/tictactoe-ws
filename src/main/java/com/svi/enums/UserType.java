@@ -1,4 +1,5 @@
 package com.svi.enums;
 
-public class UserType {
+public enum UserType {
+    PLAYER, SPECTATOR
 }
