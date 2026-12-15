@@ -1,10 +1,21 @@
 package com.svi.dto.response;
 
-import java.util.List;
+public class ApiResponse {
 
-public class ApiResponse <T>{
+    private String msg;
 
-    private List<T> data;
+    public ApiResponse() {
+    }
 
+    public ApiResponse(String msg) {
+        this.msg = msg;
+    }
 
+    public String getMsg() {
+        return msg;
+    }
+
+    public void setMsg(String msg) {
+        this.msg = msg;
+    }
 }
