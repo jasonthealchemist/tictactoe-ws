@@ -14,6 +14,7 @@ import javax.ws.rs.PathParam;
 import javax.ws.rs.Produces;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
+import java.util.UUID;
 
 @Path("/v1/games")
 public class GameController {
@@ -34,9 +35,17 @@ public class GameController {
     }
 
     @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getAllGames() {
+        return Response.status(Response.Status.OK)
+                .entity(gameService.getAllGames())
+                .build();
+    }
+
+    @GET
     @Path("/{gameid}")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response getGame(@PathParam("gameid") String gameid) {
-        return Response.status(200).entity(gameService.getGame(gameid)).build();
+    public Response getGame(@PathParam("gameid") UUID gameid) {
+        return Response.status(200).entity(gameService.getGame(gameid.toString())).build();
     }
 }
