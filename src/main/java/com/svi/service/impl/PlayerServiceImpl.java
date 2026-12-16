@@ -10,6 +10,7 @@ import com.svi.model.GameMove;
 import com.svi.repository.GameRepository;
 import com.svi.repository.PlayerRepository;
 import com.svi.service.PlayerService;
+import com.svi.utils.IdValidator;
 
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
@@ -27,6 +28,7 @@ public class PlayerServiceImpl implements PlayerService {
 
     @Override
     public ListResponse<GameSummaryResponse> getGames(String playerid, int page, int size) {
+        IdValidator.requireValid(playerid);
         List<String> gameIds = playerRepository.findGameIds(playerid); // 404 if no player file
         int total = gameIds.size();
         int totalPages = (total + size - 1) / size;

@@ -12,6 +12,7 @@ import com.svi.model.GameMove;
 import com.svi.repository.GameRepository;
 import com.svi.repository.PlayerRepository;
 import com.svi.service.GameService;
+import com.svi.utils.IdValidator;
 
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
@@ -50,6 +51,7 @@ public class GameServiceImpl implements GameService {
 
     @Override
     public ListResponse<GameMoveResponse> getGame(String gameid) {
+        IdValidator.requireValid(gameid);
         List<GameMove> moves = new ArrayList<>(gameRepository.findMoves(gameid));
         moves.sort(Comparator.comparing(GameMove::getDatesave)); // ascending; stable for equal times
 

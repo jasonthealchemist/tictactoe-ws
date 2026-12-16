@@ -13,11 +13,11 @@ import javax.validation.constraints.Size;
 public class SaveMoveRequest {
 
     @NotBlank
-    @Pattern(regexp = ValidationPatterns.ID)
+    @Pattern(regexp = ValidationPatterns.UUID)
     private String gameid;
 
     @NotBlank
-    @Pattern(regexp = ValidationPatterns.ID)
+    @Pattern(regexp = ValidationPatterns.UUID)
     private String playerid;
 
     @NotBlank

@@ -75,7 +75,7 @@
                         <version>${payara.version}</version>
                     </artifactItem>
                     <deployWar>true</deployWar>
-                    <contextRoot>/</contextRoot>
+                    <contextRoot>/tictactoe-ws</contextRoot>
                 </configuration>
             </plugin>
         </plugins>

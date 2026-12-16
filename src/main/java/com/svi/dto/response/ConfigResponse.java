@@ -2,27 +2,29 @@ package com.svi.dto.response;
 
 public class ConfigResponse {
 
-    private String s1;
-    private String s2;
+    private String gameHistoryPath;
+    private String startupTime;
 
-    public ConfigResponse(String s1, String s2) {
-        this.s1 = s1;
-        this.s2 = s2;
+    public ConfigResponse() {
     }
 
-    public String getS1() {
-        return s1;
+    public ConfigResponse(String gameHistoryPath, String startupTime){
+        this.gameHistoryPath = gameHistoryPath;
+        this.startupTime = startupTime;
     }
 
-    public void setS1(String s1) {
-        this.s1 = s1;
+    public String getGameHistoryPath(){
+        return gameHistoryPath;
     }
 
-    public String getS2() {
-        return s2;
+    public void setGameHistoryPath(String gameHistoryPath){
+        this.gameHistoryPath = gameHistoryPath;
     }
 
-    public void setS2(String s2) {
-        this.s2 = s2;
+    public String getStartupTime() {
+        return startupTime;
+    }
+    public void setStartupTime(String startupTime) {
+        this.startupTime = startupTime;
     }
 }
