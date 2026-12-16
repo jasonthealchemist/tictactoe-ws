@@ -3,10 +3,9 @@ package com.svi.service.impl;
 import com.svi.constant.ErrorMessages;
 import com.svi.dto.request.SaveMoveRequest;
 import com.svi.dto.response.ApiResponse;
+import com.svi.dto.response.GameIdResponse;
 import com.svi.dto.response.GameMoveResponse;
 import com.svi.dto.response.ListResponse;
-import com.svi.exceptions.InvalidRequestException;
-import com.svi.exceptions.RecordNotFoundException;
 import com.svi.mapper.GameMapper;
 import com.svi.model.GameMove;
 import com.svi.repository.GameRepository;
@@ -23,12 +22,12 @@ import java.util.List;
 @ApplicationScoped
 public class GameServiceImpl implements GameService {
 
-    private static final int MAX_MOVES = 9;
-
-    private GameRepository gameRepository;
-    private PlayerRepository playerRepository;
+    private final GameRepository gameRepository;
+    private final PlayerRepository playerRepository;
 
     protected GameServiceImpl() { // required by CDI for the @ApplicationScoped proxy
+        this.gameRepository = null;
+        this.playerRepository = null;
     }
 
     @Inject
@@ -38,16 +37,15 @@ public class GameServiceImpl implements GameService {
     }
 
     @Override
-    public synchronized ApiResponse saveMove(SaveMoveRequest request) {
+    public ApiResponse saveMove(SaveMoveRequest request) {
         GameMove move = new GameMove(
                 request.getGameid(),
                 request.getPlayerid(),
-                request.getPlayerName().trim(),
+                request.getPlayerName() == null ? "" : request.getPlayerName().trim(),
                 request.getSymbol(),
                 request.getLocation(),
-                request.getDatesave());
-
-        validateMove(move);
+                request.getDatesave(),
+                request.getRoom() == null ? "" : request.getRoom().trim());
 
         playerRepository.addGameIfAbsent(move.getPlayerid(), move.getGameid()); // <playerid>.txt
         gameRepository.saveMove(move);                                          // <gameid>.txt
@@ -68,24 +66,12 @@ public class GameServiceImpl implements GameService {
         return new ListResponse<>(list, ErrorMessages.RECORDS_FOUND);
     }
 
-    /** Rejects a move that cannot happen in the game saved so far. */
-    private void validateMove(GameMove move) {
-        List<GameMove> moves;
-        try {
-            moves = gameRepository.findMoves(move.getGameid());
-        } catch (RecordNotFoundException e) {
-            return; // first move of a new game
+    @Override
+    public ListResponse<GameIdResponse> getAllGames() {
+        List<GameIdResponse> list = new ArrayList<>();
+        for (String gameid : gameRepository.findAllGameIds()) {
+            list.add(new GameIdResponse(gameid));
         }
-        if (moves.size() >= MAX_MOVES) {
-            throw new InvalidRequestException(ErrorMessages.RECORD_NOT_SAVED); // board is full
-        }
-        for (GameMove saved : moves) {
-            if (saved.getLocation() == move.getLocation()) {
-                throw new InvalidRequestException(ErrorMessages.RECORD_NOT_SAVED); // cell already taken
-            }
-        }
-        if (!moves.isEmpty() && moves.get(moves.size() - 1).getSymbol() == move.getSymbol()) {
-            throw new InvalidRequestException(ErrorMessages.RECORD_NOT_SAVED); // same symbol twice in a row
-        }
+        return new ListResponse<>(list, ErrorMessages.RECORDS_FOUND);
     }
 }
