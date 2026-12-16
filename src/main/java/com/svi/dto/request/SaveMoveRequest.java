@@ -2,6 +2,7 @@ package com.svi.dto.request;
 
 import com.svi.constant.ValidationPatterns;
 import com.svi.enums.Symbol;
+import com.svi.validation.ValidDateTime;
 
 import javax.validation.constraints.Max;
 import javax.validation.constraints.Min;
@@ -20,7 +21,7 @@ public class SaveMoveRequest {
     @Pattern(regexp = ValidationPatterns.UUID)
     private String playerid;
 
-    @NotBlank
+    // Optional: spec-shaped clients may omit it; stored as the 3rd file field.
     @Size(max = 50)
     @Pattern(regexp = ValidationPatterns.PLAYER_NAME)
     private String playerName;
@@ -35,7 +36,13 @@ public class SaveMoveRequest {
 
     @NotBlank
     @Pattern(regexp = ValidationPatterns.DATE_TIME)
+    @ValidDateTime
     private String datesave;
+
+    // Optional room code, so history can be grouped by room.
+    @Size(max = 20)
+    @Pattern(regexp = ValidationPatterns.ROOM_CODE)
+    private String room;
 
     public SaveMoveRequest() {
     }
@@ -80,5 +87,12 @@ public class SaveMoveRequest {
     }
     public void setDatesave(String datesave) {
         this.datesave = datesave;
+    }
+
+    public String getRoom() {
+        return room;
+    }
+    public void setRoom(String room) {
+        this.room = room;
     }
 }
