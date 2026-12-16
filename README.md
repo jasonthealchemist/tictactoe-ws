@@ -1,6 +1,6 @@
 # Tic Tac Toe Web Service
 
-Jakarta EE 8 web service implementing the SVI *Tic Tac Toe Web Service
+Jakarta EE 8 web service implementing the *Tic Tac Toe Web Service
 Specification*: save game moves to flat files and retrieve a player's game
 history. Runs on **Payara Server 5** with **JDK 11** (the runtime this
 project is assigned to).
