@@ -22,7 +22,7 @@ public final class RecordFiles {
     public static Path resolve(Path folder, String id) {
         Path file = folder.resolve(id + ".txt").normalize();
         if (!file.startsWith(folder)) {
-            throw new InvalidRequestException("Invalid id");
+            throw new InvalidRequestException(ErrorMessages.RECORD_NOT_SAVED);
         }
         return file;
     }
