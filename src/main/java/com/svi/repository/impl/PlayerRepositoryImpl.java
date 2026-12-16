@@ -14,9 +14,10 @@ import java.util.List;
 @ApplicationScoped
 public class PlayerRepositoryImpl implements PlayerRepository {
 
-    private AppConfig appConfig;
+    private final AppConfig appConfig;
 
     protected PlayerRepositoryImpl() { // required by CDI for the @ApplicationScoped proxy
+        this.appConfig = null;
     }
 
     @Inject
