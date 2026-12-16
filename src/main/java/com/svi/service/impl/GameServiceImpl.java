@@ -25,11 +25,17 @@ public class GameServiceImpl implements GameService {
 
     private static final int MAX_MOVES = 9;
 
-    @Inject
     private GameRepository gameRepository;
+    private PlayerRepository playerRepository;
+
+    protected GameServiceImpl() { // required by CDI for the @ApplicationScoped proxy
+    }
 
     @Inject
-    private PlayerRepository playerRepository;
+    public GameServiceImpl(GameRepository gameRepository, PlayerRepository playerRepository) {
+        this.gameRepository = gameRepository;
+        this.playerRepository = playerRepository;
+    }
 
     @Override
     public synchronized ApiResponse saveMove(SaveMoveRequest request) {

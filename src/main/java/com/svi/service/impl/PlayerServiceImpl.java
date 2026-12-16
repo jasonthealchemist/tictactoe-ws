@@ -20,11 +20,17 @@ import java.util.List;
 @ApplicationScoped
 public class PlayerServiceImpl implements PlayerService {
 
-    @Inject
     private PlayerRepository playerRepository;
+    private GameRepository gameRepository;
+
+    protected PlayerServiceImpl() { // required by CDI for the @ApplicationScoped proxy
+    }
 
     @Inject
-    private GameRepository gameRepository;
+    public PlayerServiceImpl(PlayerRepository playerRepository, GameRepository gameRepository) {
+        this.playerRepository = playerRepository;
+        this.gameRepository = gameRepository;
+    }
 
     @Override
     public ListResponse<GameSummaryResponse> getGames(String playerid, int page, int size) {

@@ -14,8 +14,15 @@ import java.util.List;
 @ApplicationScoped
 public class PlayerRepositoryImpl implements PlayerRepository {
 
-    @Inject
     private AppConfig appConfig;
+
+    protected PlayerRepositoryImpl() { // required by CDI for the @ApplicationScoped proxy
+    }
+
+    @Inject
+    public PlayerRepositoryImpl(AppConfig appConfig) {
+        this.appConfig = appConfig;
+    }
 
     @Override
     public synchronized void addGameIfAbsent(String playerid, String gameid) {

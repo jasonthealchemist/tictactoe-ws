@@ -18,8 +18,15 @@ public class GameRepositoryImpl implements GameRepository {
 
     private static final Logger LOGGER = Logger.getLogger(GameRepositoryImpl.class.getName());
 
-    @Inject
     private AppConfig appConfig;
+
+    protected GameRepositoryImpl() { // required by CDI for the @ApplicationScoped proxy
+    }
+
+    @Inject
+    public GameRepositoryImpl(AppConfig appConfig) {
+        this.appConfig = appConfig;
+    }
 
     @Override
     public synchronized void saveMove(GameMove move) {
