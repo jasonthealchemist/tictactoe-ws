@@ -34,7 +34,6 @@
             <version>${jakartaee-api.version}</version>
             <scope>provided</scope>
         </dependency>
-        <!-- Embedded Jakarta EE runtime -->
         <dependency>
             <groupId>fish.payara.extras</groupId>
             <artifactId>payara-micro</artifactId>
@@ -57,7 +56,6 @@
                 <version>${war-plugin.version}</version>
             </plugin>
 
-            <!-- Execute 'mvn clean package payara-micro:start' to run the application. -->
             <plugin>
                 <groupId>fish.payara.maven.plugins</groupId>
                 <artifactId>payara-micro-maven-plugin</artifactId>

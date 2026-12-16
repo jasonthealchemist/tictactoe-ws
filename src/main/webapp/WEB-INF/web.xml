@@ -2,7 +2,6 @@
          xmlns="http://xmlns.jcp.org/xml/ns/javaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd">
-    <!-- Flat-file records folder inside the Payara 5 domain1 domain. -->
     <context-param>
         <param-name>game.history.path</param-name>
         <param-value>C:/Users/jason.nunez/Downloads/payara-5.2022.3/payara-5.2022.3/payara5/glassfish/domains/domain1/records</param-value>

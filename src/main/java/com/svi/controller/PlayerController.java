@@ -30,7 +30,8 @@ public class PlayerController {
                              @QueryParam("page") String page,
                              @QueryParam("size") String size) {
         return Response.status(Response.Status.OK)
-                .entity(playerService.getGames(playerid.toString(), Pagination.page(page), Pagination.size(size)))
+                .entity(playerService.getGames(playerid.toString(),
+                        Pagination.page(page), Pagination.size(size)))
                 .build();
     }
 }

@@ -20,7 +20,6 @@ public class GlobalExceptionMapper implements ExceptionMapper<Throwable> {
 
     @Override
     public Response toResponse(Throwable e) {
-        // unknown path (404), wrong method (405), wrong media type (415), ...
         if (e instanceof WebApplicationException) {
             int status = ((WebApplicationException) e).getResponse().getStatus();
             if (status < 500) {
@@ -32,7 +31,6 @@ public class GlobalExceptionMapper implements ExceptionMapper<Throwable> {
             }
         }
 
-        // malformed JSON body -> 400
         for (Throwable t = e; t != null; t = t.getCause()) {
             if (t instanceof JsonbException || t instanceof JsonException) {
                 LOGGER.log(Level.WARNING, "Bad request body: " + t.getMessage());

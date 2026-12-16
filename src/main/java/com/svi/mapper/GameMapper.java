@@ -17,7 +17,8 @@ public final class GameMapper {
                 m.getSymbol().name(), m.getLocation(), m.getDatesave(), m.getRoom());
     }
 
-    public static GameSummaryResponse toSummary(String gameid, int gameNumber, List<GameMove> moves) {
+    public static GameSummaryResponse toSummary(String gameid, int gameNumber,
+                                                List<GameMove> moves) {
         GameSummaryResponse s = new GameSummaryResponse();
         s.setGameid(gameid);
         s.setGameNumber(gameNumber);

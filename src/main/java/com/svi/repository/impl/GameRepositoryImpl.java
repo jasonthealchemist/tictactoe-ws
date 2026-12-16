@@ -26,7 +26,7 @@ public class GameRepositoryImpl implements GameRepository {
 
     private final AppConfig appConfig;
 
-    protected GameRepositoryImpl() { // required by CDI for the @ApplicationScoped proxy
+    protected GameRepositoryImpl() {
         this.appConfig = null;
     }
 
@@ -38,7 +38,6 @@ public class GameRepositoryImpl implements GameRepository {
     @Override
     public synchronized void saveMove(GameMove move) {
         Path file = RecordFiles.resolve(appConfig.getRecordsPath(), move.getGameid());
-        // gameid,playerid,playerName,symbol,location,datesave,room
         String line = String.join(",",
                 move.getGameid(),
                 move.getPlayerid(),
@@ -90,7 +89,6 @@ public class GameRepositoryImpl implements GameRepository {
         return ids;
     }
 
-    // A game file's first line is a comma-delimited move; a player file's lines are bare gameids.
     private boolean isGameFile(Path file) {
         try {
             for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
@@ -108,22 +106,22 @@ public class GameRepositoryImpl implements GameRepository {
         String[] p = line.split(",", -1);
         try {
             if (p.length == 7) {
-                // gameid,playerid,playerName,symbol,location,datesave,room
                 return new GameMove(p[0].trim(), p[1].trim(), p[2].trim(),
-                        Symbol.valueOf(p[3].trim()), Integer.parseInt(p[4].trim()), p[5].trim(), p[6].trim());
+                        Symbol.valueOf(p[3].trim()), Integer.parseInt(p[4].trim()),
+                        p[5].trim(), p[6].trim());
             }
             if (p.length == 6) {
-                // gameid,playerid,playerName,symbol,location,datesave (no room)
                 return new GameMove(p[0].trim(), p[1].trim(), p[2].trim(),
-                        Symbol.valueOf(p[3].trim()), Integer.parseInt(p[4].trim()), p[5].trim(), "");
+                        Symbol.valueOf(p[3].trim()), Integer.parseInt(p[4].trim()),
+                        p[5].trim(), "");
             }
             if (p.length == 5) {
-                // gameid,playerid,symbol,location,datesave (spec format without playerName)
                 return new GameMove(p[0].trim(), p[1].trim(), "",
-                        Symbol.valueOf(p[2].trim()), Integer.parseInt(p[3].trim()), p[4].trim(), "");
+                        Symbol.valueOf(p[2].trim()), Integer.parseInt(p[3].trim()),
+                        p[4].trim(), "");
             }
             return null;
-        } catch (IllegalArgumentException e) { // bad symbol or number
+        } catch (IllegalArgumentException e) {
             return null;
         }
     }

@@ -18,7 +18,6 @@ public final class RecordFiles {
     private RecordFiles() {
     }
 
-    /** Builds <folder>/<id>.txt and blocks path tricks like "../". */
     public static Path resolve(Path folder, String id) {
         Path file = folder.resolve(id + ".txt").normalize();
         if (!file.startsWith(folder)) {
@@ -27,7 +26,6 @@ public final class RecordFiles {
         return file;
     }
 
-    /** Appends one line. Re-creates the folder and file if they were deleted while running. */
     public static void appendLine(Path file, String line) {
         try {
             Files.createDirectories(file.getParent());
@@ -38,7 +36,6 @@ public final class RecordFiles {
         }
     }
 
-    /** Reads all lines. A missing file (never created, or deleted while running) becomes a 404. */
     public static List<String> readLines(Path file) {
         try {
             return Files.readAllLines(file, StandardCharsets.UTF_8);

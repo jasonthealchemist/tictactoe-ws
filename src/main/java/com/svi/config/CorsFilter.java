@@ -28,7 +28,7 @@ public class CorsFilter implements ContainerRequestFilter, ContainerResponseFilt
         String origin = request.getHeaderString("Origin");
         if (origin == null || !isAllowed(origin)
                 || request.getHeaderString("Access-Control-Request-Method") == null) {
-            return; // not a CORS preflight request
+            return;
         }
         Response.ResponseBuilder builder = Response.ok()
                 .header("Access-Control-Allow-Origin", origin)
@@ -42,7 +42,7 @@ public class CorsFilter implements ContainerRequestFilter, ContainerResponseFilt
     public void filter(ContainerRequestContext request, ContainerResponseContext response) {
         String origin = request.getHeaderString("Origin");
         if (origin == null || !isAllowed(origin)) {
-            return; // same-origin calls and unlisted origins get no CORS headers
+            return;
         }
         addCorsHeaders(response.getHeaders(), origin);
     }

@@ -25,7 +25,7 @@ public class GameServiceImpl implements GameService {
     private final GameRepository gameRepository;
     private final PlayerRepository playerRepository;
 
-    protected GameServiceImpl() { // required by CDI for the @ApplicationScoped proxy
+    protected GameServiceImpl() {
         this.gameRepository = null;
         this.playerRepository = null;
     }
@@ -47,8 +47,8 @@ public class GameServiceImpl implements GameService {
                 request.getDatesave(),
                 request.getRoom() == null ? "" : request.getRoom().trim());
 
-        playerRepository.addGameIfAbsent(move.getPlayerid(), move.getGameid()); // <playerid>.txt
-        gameRepository.saveMove(move);                                          // <gameid>.txt
+        playerRepository.addGameIfAbsent(move.getPlayerid(), move.getGameid());
+        gameRepository.saveMove(move);
 
         return new ApiResponse(ErrorMessages.RECORD_SAVED);
     }
@@ -57,7 +57,7 @@ public class GameServiceImpl implements GameService {
     public ListResponse<GameMoveResponse> getGame(String gameid) {
         IdValidator.requireValid(gameid);
         List<GameMove> moves = new ArrayList<>(gameRepository.findMoves(gameid));
-        moves.sort(Comparator.comparing(GameMove::getDatesave)); // ascending; stable for equal times
+        moves.sort(Comparator.comparing(GameMove::getDatesave));
 
         List<GameMoveResponse> list = new ArrayList<>();
         for (GameMove move : moves) {

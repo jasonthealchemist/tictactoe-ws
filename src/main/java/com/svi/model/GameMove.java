@@ -15,7 +15,8 @@ public class GameMove {
     public GameMove() {
     }
 
-    public GameMove(String gameid, String playerid, String playerName, Symbol symbol, int location, String datesave, String room) {
+    public GameMove(String gameid, String playerid, String playerName, Symbol symbol,
+                    int location, String datesave, String room) {
         this.gameid = gameid;
         this.playerid = playerid;
         this.playerName = playerName;
@@ -28,6 +29,7 @@ public class GameMove {
     public String getGameid() {
         return gameid;
     }
+
     public void setGameid(String gameid) {
         this.gameid = gameid;
     }
@@ -35,6 +37,7 @@ public class GameMove {
     public String getPlayerid() {
         return playerid;
     }
+
     public void setPlayerid(String playerid) {
         this.playerid = playerid;
     }
@@ -42,6 +45,7 @@ public class GameMove {
     public String getPlayerName() {
         return playerName;
     }
+
     public void setPlayerName(String playerName) {
         this.playerName = playerName;
     }
@@ -49,6 +53,7 @@ public class GameMove {
     public Symbol getSymbol() {
         return symbol;
     }
+
     public void setSymbol(Symbol symbol) {
         this.symbol = symbol;
     }
@@ -56,6 +61,7 @@ public class GameMove {
     public int getLocation() {
         return location;
     }
+
     public void setLocation(int location) {
         this.location = location;
     }
@@ -63,6 +69,7 @@ public class GameMove {
     public String getDatesave() {
         return datesave;
     }
+
     public void setDatesave(String datesave) {
         this.datesave = datesave;
     }
@@ -70,6 +77,7 @@ public class GameMove {
     public String getRoom() {
         return room;
     }
+
     public void setRoom(String room) {
         this.room = room;
     }

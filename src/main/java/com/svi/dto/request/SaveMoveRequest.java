@@ -21,7 +21,6 @@ public class SaveMoveRequest {
     @Pattern(regexp = ValidationPatterns.UUID)
     private String playerid;
 
-    // Optional: spec-shaped clients may omit it; stored as the 3rd file field.
     @Size(max = 50)
     @Pattern(regexp = ValidationPatterns.PLAYER_NAME)
     private String playerName;
@@ -39,7 +38,6 @@ public class SaveMoveRequest {
     @ValidDateTime
     private String datesave;
 
-    // Optional room code, so history can be grouped by room.
     @Size(max = 20)
     @Pattern(regexp = ValidationPatterns.ROOM_CODE)
     private String room;
@@ -50,6 +48,7 @@ public class SaveMoveRequest {
     public String getGameid() {
         return gameid;
     }
+
     public void setGameid(String gameid) {
         this.gameid = gameid;
     }
@@ -57,6 +56,7 @@ public class SaveMoveRequest {
     public String getPlayerid() {
         return playerid;
     }
+
     public void setPlayerid(String playerid) {
         this.playerid = playerid;
     }
@@ -64,6 +64,7 @@ public class SaveMoveRequest {
     public String getPlayerName() {
         return playerName;
     }
+
     public void setPlayerName(String playerName) {
         this.playerName = playerName;
     }
@@ -71,6 +72,7 @@ public class SaveMoveRequest {
     public Symbol getSymbol() {
         return symbol;
     }
+
     public void setSymbol(Symbol symbol) {
         this.symbol = symbol;
     }
@@ -78,6 +80,7 @@ public class SaveMoveRequest {
     public Integer getLocation() {
         return location;
     }
+
     public void setLocation(Integer location) {
         this.location = location;
     }
@@ -85,6 +88,7 @@ public class SaveMoveRequest {
     public String getDatesave() {
         return datesave;
     }
+
     public void setDatesave(String datesave) {
         this.datesave = datesave;
     }
@@ -92,6 +96,7 @@ public class SaveMoveRequest {
     public String getRoom() {
         return room;
     }
+
     public void setRoom(String room) {
         this.room = room;
     }

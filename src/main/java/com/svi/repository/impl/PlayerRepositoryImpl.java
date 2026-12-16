@@ -16,7 +16,7 @@ public class PlayerRepositoryImpl implements PlayerRepository {
 
     private final AppConfig appConfig;
 
-    protected PlayerRepositoryImpl() { // required by CDI for the @ApplicationScoped proxy
+    protected PlayerRepositoryImpl() {
         this.appConfig = null;
     }
 
@@ -31,11 +31,10 @@ public class PlayerRepositoryImpl implements PlayerRepository {
         try {
             for (String id : findGameIds(playerid)) {
                 if (id.equals(gameid)) {
-                    return; // already listed; every move of the game hits this path
+                    return;
                 }
             }
         } catch (RecordNotFoundException e) {
-            // new player: the file is created below
         }
         RecordFiles.appendLine(file, gameid);
     }

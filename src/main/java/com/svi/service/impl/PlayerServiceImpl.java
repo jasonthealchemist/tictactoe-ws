@@ -23,7 +23,7 @@ public class PlayerServiceImpl implements PlayerService {
     private final PlayerRepository playerRepository;
     private final GameRepository gameRepository;
 
-    protected PlayerServiceImpl() { // required by CDI for the @ApplicationScoped proxy
+    protected PlayerServiceImpl() {
         this.playerRepository = null;
         this.gameRepository = null;
     }
@@ -37,13 +37,12 @@ public class PlayerServiceImpl implements PlayerService {
     @Override
     public ListResponse<GameSummaryResponse> getGames(String playerid, int page, int size) {
         IdValidator.requireValid(playerid);
-        List<String> gameIds = playerRepository.findGameIds(playerid); // 404 if no player file
+        List<String> gameIds = playerRepository.findGameIds(playerid);
         int total = gameIds.size();
-        int effectiveSize = size <= 0 ? total : size; // 0 = return all games
+        int effectiveSize = size <= 0 ? total : size;
         int totalPages = effectiveSize == 0 ? 0 : (total + effectiveSize - 1) / effectiveSize;
         long from = (long) (page - 1) * effectiveSize;
 
-        // newest game first; gameNumber is the game's position in the player's file (1, 2, 3, ...)
         List<GameSummaryResponse> list = new ArrayList<>();
         for (int i = 0; i < effectiveSize; i++) {
             long index = total - 1 - (from + i);
@@ -62,7 +61,6 @@ public class PlayerServiceImpl implements PlayerService {
             List<GameMove> moves = gameRepository.findMoves(gameid);
             return GameMapper.toSummary(gameid, gameNumber, moves);
         } catch (RecordNotFoundException e) {
-            // the game file was deleted while the app was running: still list the game
             GameSummaryResponse s = new GameSummaryResponse();
             s.setGameid(gameid);
             s.setGameNumber(gameNumber);

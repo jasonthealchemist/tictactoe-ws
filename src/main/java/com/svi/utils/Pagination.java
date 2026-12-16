@@ -11,10 +11,6 @@ public final class Pagination {
         return Math.max(parse(value, DEFAULT_PAGE), 1);
     }
 
-    /**
-     * Page size, or 0 meaning "return all records" when the parameter is
-     * omitted, blank, invalid, or not positive.
-     */
     public static int size(String value) {
         if (value == null || value.trim().isEmpty()) {
             return 0;

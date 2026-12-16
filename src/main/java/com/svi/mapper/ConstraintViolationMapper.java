@@ -14,7 +14,8 @@ import java.util.logging.Logger;
 @Provider
 public class ConstraintViolationMapper implements ExceptionMapper<ConstraintViolationException> {
 
-    private static final Logger LOGGER = Logger.getLogger(ConstraintViolationMapper.class.getName());
+    private static final Logger LOGGER =
+            Logger.getLogger(ConstraintViolationMapper.class.getName());
 
     @Override
     public Response toResponse(ConstraintViolationException e) {
