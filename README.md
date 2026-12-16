@@ -33,7 +33,7 @@ All request/response bodies are JSON and every response contains `msg`.
 | `POST` | `/v1/games/save` | Save one move → `200 {"msg":"Record saved."}` |
 | `GET` | `/v1/games/{gameid}` | Moves of a game, ascending by `datesave` |
 | `GET` | `/v1/games` | All games of all players → `{"list":[{"gameid":"..."}], "msg":"Records found."}` |
-| `GET` | `/v1/players/{playerid}/games` | Games of a player → `{"list":[{"gameid":"..."}], "msg":"Records found."}` |
+| `GET` | `/v1/players/{playerid}/games?page=1&size=10` | Games of a player (summaries, newest first). **Omitting `size` returns all of the player's games**; `metadata` reports page/size/total/totalPages |
 
 | Code | Meaning | Body |
 |---|---|---|
@@ -90,6 +90,6 @@ Records live in the folder set by `game.history.path` in
 
 ## Postman
 
-`postman/postman.json` — v2.1 collection, 12 requests covering all six
+`postman/postman.json` — v2.1 collection, 11 requests covering all six
 endpoints (including `GET /v1/games`, all games of all players). Run in
 order; the first save generates fresh UUIDs/dates via a pre-request script.

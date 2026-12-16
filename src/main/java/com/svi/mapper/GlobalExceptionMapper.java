@@ -26,6 +26,7 @@ public class GlobalExceptionMapper implements ExceptionMapper<Throwable> {
             if (status < 500) {
                 Response.Status known = Response.Status.fromStatusCode(status);
                 String msg = status == 404 ? ErrorMessages.RECORD_NOT_FOUND
+                        : status == 400 ? ErrorMessages.RECORD_NOT_SAVED
                         : known != null ? known.getReasonPhrase() : ErrorMessages.RECORD_NOT_SAVED;
                 return build(status, msg);
             }

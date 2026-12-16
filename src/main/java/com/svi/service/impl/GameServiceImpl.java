@@ -39,8 +39,8 @@ public class GameServiceImpl implements GameService {
     @Override
     public ApiResponse saveMove(SaveMoveRequest request) {
         GameMove move = new GameMove(
-                request.getGameid(),
-                request.getPlayerid(),
+                request.getGameid().toLowerCase(),
+                request.getPlayerid().toLowerCase(),
                 request.getPlayerName() == null ? "" : request.getPlayerName().trim(),
                 request.getSymbol(),
                 request.getLocation(),
