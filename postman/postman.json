@@ -1,35 +1,40 @@
-{
+﻿{
   "info": {
     "name": "Tic Tac Toe Web Service",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:8080/tictactoe-ws/api" }
+    { "key": "baseUrl", "value": "http://localhost:8080/tictactoe-ws/api" },
+    { "key": "gameid", "value": "00000000-0000-4000-8000-000000000000" },
+    { "key": "playerid", "value": "00000000-0000-4000-8000-000000000000" },
+    { "key": "playerid2", "value": "00000000-0000-4000-8000-000000000000" },
+    { "key": "now", "value": "2026-01-01 00:00:00" }
   ],
   "item": [
     {
       "name": "Health",
-      "request": { "method": "GET", "url": "{{baseUrl}}/v1/health" },
-      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"] } }]
+      "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/v1/health" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 UP', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().msg).to.eql('UP'); });"] } }]
     },
     {
       "name": "Config",
-      "request": { "method": "GET", "url": "{{baseUrl}}/v1/configs" },
-      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"] } }]
+      "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/v1/configs" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 with config', function () { pm.response.to.have.status(200); var b = pm.response.json(); pm.expect(b.gameHistoryPath).to.be.a('string'); pm.expect(b.startupTime).to.be.a('string'); });"] } }]
     },
     {
       "name": "Save move 1 (X, Jason) - 200",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid}}\",\"playerid\":\"{{playerid}}\",\"playerName\":\"Jason\",\"symbol\":\"X\",\"location\":4,\"datesave\":\"{{now}}\"}" },
+        "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid}}\",\"playerid\":\"{{playerid}}\",\"playerName\":\"Jason\",\"symbol\":\"X\",\"location\":4,\"datesave\":\"{{now}}\",\"room\":\"ABCD1234\"}" },
         "url": "{{baseUrl}}/v1/games/save"
       },
       "event": [
         { "listen": "prerequest", "script": { "type": "text/javascript", "exec": [
-          "pm.collectionVariables.set('gameid', Math.random().toString(16).slice(2, 12));",
-          "pm.collectionVariables.set('playerid', Math.random().toString(16).slice(2, 12));",
-          "pm.collectionVariables.set('playerid2', Math.random().toString(16).slice(2, 12));",
+          "function uuid() { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; var v = c === 'x' ? r : (r & 0x3 | 0x8); return v.toString(16); }); }",
+          "pm.collectionVariables.set('gameid', uuid());",
+          "pm.collectionVariables.set('playerid', uuid());",
+          "pm.collectionVariables.set('playerid2', uuid());",
           "pm.collectionVariables.set('now', new Date().toISOString().slice(0, 19).replace('T', ' '));"
         ] } },
         { "listen": "test", "script": { "type": "text/javascript", "exec": [
@@ -42,7 +47,7 @@
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid}}\",\"playerid\":\"{{playerid2}}\",\"playerName\":\"Maria\",\"symbol\":\"O\",\"location\":0,\"datesave\":\"{{now}}\"}" },
+        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid}}\",\"playerid\":\"{{playerid2}}\",\"playerName\":\"Maria\",\"symbol\":\"O\",\"location\":0,\"datesave\":\"{{now}}\",\"room\":\"ABCD1234\"}" },
         "url": "{{baseUrl}}/v1/games/save"
       },
       "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 saved', function () { pm.response.to.have.status(200); });"] } }]
@@ -58,35 +63,42 @@
       "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().msg).to.eql('Record could not be saved.'); });"] } }]
     },
     {
-      "name": "Save cell already taken - 400",
+      "name": "Save invalid location 9 - 400",
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid}}\",\"playerid\":\"{{playerid}}\",\"playerName\":\"Jason\",\"symbol\":\"X\",\"location\":4,\"datesave\":\"{{now}}\"}" },
+        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid}}\",\"playerid\":\"{{playerid}}\",\"playerName\":\"Jason\",\"symbol\":\"X\",\"location\":9,\"datesave\":\"{{now}}\"}" },
         "url": "{{baseUrl}}/v1/games/save"
       },
       "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400', function () { pm.response.to.have.status(400); });"] } }]
     },
     {
-      "name": "Save missing playerName - 400",
+      "name": "Save missing location - 400",
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid}}\",\"playerid\":\"{{playerid}}\",\"symbol\":\"X\",\"location\":8,\"datesave\":\"{{now}}\"}" },
+        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid}}\",\"playerid\":\"{{playerid}}\",\"playerName\":\"Jason\",\"symbol\":\"X\",\"datesave\":\"{{now}}\"}" },
         "url": "{{baseUrl}}/v1/games/save"
       },
       "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400', function () { pm.response.to.have.status(400); });"] } }]
     },
     {
       "name": "Get player games - 200",
-      "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/v1/players/{{playerid}}/games?page=1&size=10" },
+      "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/v1/players/{{playerid}}/games" },
       "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
-        "pm.test('200 with games', function () { pm.response.to.have.status(200); var b = pm.response.json(); pm.expect(b.list.length).to.be.above(0); pm.expect(b.msg).to.eql('Records found.'); });"
+        "pm.test('200 with games', function () { pm.response.to.have.status(200); var b = pm.response.json(); pm.expect(b.list.length).to.be.above(0); pm.expect(b.list[0].gameid).to.eql(pm.collectionVariables.get('gameid')); pm.expect(b.msg).to.eql('Records found.'); });"
+      ] } }]
+    },
+    {
+      "name": "Get all games (all players) - 200",
+      "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/v1/games" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('200 lists the saved game', function () { pm.response.to.have.status(200); var b = pm.response.json(); var ids = b.list.map(function (g) { return g.gameid; }); pm.expect(ids).to.include(pm.collectionVariables.get('gameid')); pm.expect(ids).to.not.include(pm.collectionVariables.get('playerid')); pm.expect(b.msg).to.eql('Records found.'); });"
       ] } }]
     },
     {
       "name": "Get player games, unknown player - 404",
-      "request": { "method": "GET", "url": "{{baseUrl}}/v1/players/doesnotexist/games" },
+      "request": { "method": "GET", "url": "{{baseUrl}}/v1/players/00000000-0000-4000-8000-000000000001/games" },
       "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('404', function () { pm.response.to.have.status(404); pm.expect(pm.response.json().msg).to.eql('Record not found.'); });"] } }]
     },
     {
@@ -96,8 +108,8 @@
     },
     {
       "name": "Get game, unknown - 404",
-      "request": { "method": "GET", "url": "{{baseUrl}}/v1/games/doesnotexist" },
-      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('404', function () { pm.response.to.have.status(404); });"] } }]
+      "request": { "method": "GET", "url": "{{baseUrl}}/v1/games/00000000-0000-4000-8000-000000000002" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('404', function () { pm.response.to.have.status(404); pm.expect(pm.response.json().msg).to.eql('Record not found.'); });"] } }]
     }
   ]
 }
