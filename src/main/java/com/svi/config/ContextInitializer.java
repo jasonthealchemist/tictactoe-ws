@@ -26,6 +26,7 @@ public class ContextInitializer implements ServletContextListener {
     public void contextInitialized(ServletContextEvent sce) {
         ServletContext context = sce.getServletContext();
         context.setAttribute("startupTime", System.currentTimeMillis());
+        appConfig.setStartupTime(System.currentTimeMillis());
 
         String configured = context.getInitParameter(HISTORY_PATH_PARAM);
         if (configured == null || configured.trim().isEmpty()) {
@@ -39,6 +40,7 @@ public class ContextInitializer implements ServletContextListener {
             LOGGER.log(Level.WARNING, "Could not create records folder " + recordsPath, e);
         }
         appConfig.setRecordsPath(recordsPath);
+        appConfig.setGameHistoryPath(configured.trim());
         LOGGER.info("Records folder: " + recordsPath);
     }
 

@@ -6,6 +6,8 @@ import com.svi.dto.response.ApiResponse;
 import com.svi.dto.response.GameIdResponse;
 import com.svi.dto.response.GameMoveResponse;
 import com.svi.dto.response.ListResponse;
+import com.svi.exceptions.InvalidRequestException;
+import com.svi.exceptions.RecordNotFoundException;
 import com.svi.mapper.GameMapper;
 import com.svi.model.GameMove;
 import com.svi.repository.GameRepository;
@@ -37,20 +39,37 @@ public class GameServiceImpl implements GameService {
     }
 
     @Override
-    public ApiResponse saveMove(SaveMoveRequest request) {
+    public synchronized ApiResponse saveMove(SaveMoveRequest request) {
         GameMove move = new GameMove(
                 request.getGameid().toLowerCase(),
                 request.getPlayerid().toLowerCase(),
-                request.getPlayerName() == null ? "" : request.getPlayerName().trim(),
+                request.getPlayerName().trim(),
                 request.getSymbol(),
                 request.getLocation(),
-                request.getDatesave(),
-                request.getRoom() == null ? "" : request.getRoom().trim());
+                request.getDatesave());
+
+        validateCellIsFree(move);
 
         playerRepository.addGameIfAbsent(move.getPlayerid(), move.getGameid());
         gameRepository.saveMove(move);
 
         return new ApiResponse(ErrorMessages.RECORD_SAVED);
+    }
+
+    private void validateCellIsFree(GameMove move) {
+        List<GameMove> moves;
+
+        try {
+            moves = gameRepository.findMoves(move.getGameid());
+        } catch (RecordNotFoundException e) {
+            return;
+        }
+
+        for (GameMove saved : moves) {
+            if (saved.getLocation() == move.getLocation()) {
+                throw new InvalidRequestException(ErrorMessages.RECORD_NOT_SAVED);
+            }
+        }
     }
 
     @Override

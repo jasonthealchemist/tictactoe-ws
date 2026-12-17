@@ -26,7 +26,7 @@
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid}}\",\"playerid\":\"{{playerid}}\",\"playerName\":\"Jason\",\"symbol\":\"X\",\"location\":4,\"datesave\":\"{{now}}\",\"room\":\"ABCD1234\"}" },
+        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid}}\",\"playerid\":\"{{playerid}}\",\"playerName\":\"Jason\",\"symbol\":\"X\",\"location\":4,\"datesave\":\"{{now}}\"}" },
         "url": "{{baseUrl}}/v1/games/save"
       },
       "event": [
@@ -47,7 +47,7 @@
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid}}\",\"playerid\":\"{{playerid2}}\",\"playerName\":\"Maria\",\"symbol\":\"O\",\"location\":0,\"datesave\":\"{{now}}\",\"room\":\"ABCD1234\"}" },
+        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid}}\",\"playerid\":\"{{playerid2}}\",\"playerName\":\"Maria\",\"symbol\":\"O\",\"location\":0,\"datesave\":\"{{now}}\"}" },
         "url": "{{baseUrl}}/v1/games/save"
       },
       "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 saved', function () { pm.response.to.have.status(200); });"] } }]
@@ -63,14 +63,14 @@
       "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().msg).to.eql('Record could not be saved.'); });"] } }]
     },
     {
-      "name": "Save invalid location 9 - 400",
+      "name": "Save occupied cell - 400",
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid}}\",\"playerid\":\"{{playerid}}\",\"playerName\":\"Jason\",\"symbol\":\"X\",\"location\":9,\"datesave\":\"{{now}}\"}" },
+        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid}}\",\"playerid\":\"{{playerid2}}\",\"playerName\":\"Maria\",\"symbol\":\"O\",\"location\":4,\"datesave\":\"{{now}}\"}" },
         "url": "{{baseUrl}}/v1/games/save"
       },
-      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400', function () { pm.response.to.have.status(400); });"] } }]
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400 occupied cell', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().msg).to.eql('Record could not be saved.'); });"] } }]
     },
     {
       "name": "Get player games - 200",

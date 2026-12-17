@@ -44,8 +44,7 @@ public class GameRepositoryImpl implements GameRepository {
                 move.getPlayerName(),
                 move.getSymbol().name(),
                 String.valueOf(move.getLocation()),
-                move.getDatesave(),
-                move.getRoom());
+                move.getDatesave());
         RecordFiles.appendLine(file, line);
     }
 
@@ -105,20 +104,15 @@ public class GameRepositoryImpl implements GameRepository {
     private GameMove parse(String line) {
         String[] p = line.split(",", -1);
         try {
-            if (p.length == 7) {
+            if (p.length == 7 || p.length == 6) {
                 return new GameMove(p[0].trim(), p[1].trim(), p[2].trim(),
                         Symbol.valueOf(p[3].trim()), Integer.parseInt(p[4].trim()),
-                        p[5].trim(), p[6].trim());
-            }
-            if (p.length == 6) {
-                return new GameMove(p[0].trim(), p[1].trim(), p[2].trim(),
-                        Symbol.valueOf(p[3].trim()), Integer.parseInt(p[4].trim()),
-                        p[5].trim(), "");
+                        p[5].trim());
             }
             if (p.length == 5) {
                 return new GameMove(p[0].trim(), p[1].trim(), "",
                         Symbol.valueOf(p[2].trim()), Integer.parseInt(p[3].trim()),
-                        p[4].trim(), "");
+                        p[4].trim());
             }
             return null;
         } catch (IllegalArgumentException e) {

@@ -10,20 +10,18 @@ public class GameMove {
     private Symbol symbol;
     private int location;
     private String datesave;
-    private String room;
 
     public GameMove() {
     }
 
     public GameMove(String gameid, String playerid, String playerName, Symbol symbol,
-                    int location, String datesave, String room) {
+                    int location, String datesave) {
         this.gameid = gameid;
         this.playerid = playerid;
         this.playerName = playerName;
         this.symbol = symbol;
         this.location = location;
         this.datesave = datesave;
-        this.room = room;
     }
 
     public String getGameid() {
@@ -72,13 +70,5 @@ public class GameMove {
 
     public void setDatesave(String datesave) {
         this.datesave = datesave;
-    }
-
-    public String getRoom() {
-        return room;
-    }
-
-    public void setRoom(String room) {
-        this.room = room;
     }
 }

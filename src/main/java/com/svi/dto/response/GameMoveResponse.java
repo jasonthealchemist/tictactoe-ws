@@ -8,20 +8,18 @@ public class GameMoveResponse {
     private String symbol;
     private int location;
     private String datesave;
-    private String room;
 
     public GameMoveResponse() {
     }
 
     public GameMoveResponse(String gameid, String playerid, String playerName,
-                            String symbol, int location, String datesave, String room) {
+                            String symbol, int location, String datesave) {
         this.gameid = gameid;
         this.playerid = playerid;
         this.playerName = playerName;
         this.symbol = symbol;
         this.location = location;
         this.datesave = datesave;
-        this.room = room;
     }
 
     public String getGameid() {
@@ -70,13 +68,5 @@ public class GameMoveResponse {
 
     public void setDatesave(String datesave) {
         this.datesave = datesave;
-    }
-
-    public String getRoom() {
-        return room;
-    }
-
-    public void setRoom(String room) {
-        this.room = room;
     }
 }

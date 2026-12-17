@@ -21,6 +21,7 @@ public class SaveMoveRequest {
     @Pattern(regexp = ValidationPatterns.UUID)
     private String playerid;
 
+    @NotBlank
     @Size(max = 50)
     @Pattern(regexp = ValidationPatterns.PLAYER_NAME)
     private String playerName;
@@ -37,10 +38,6 @@ public class SaveMoveRequest {
     @Pattern(regexp = ValidationPatterns.DATE_TIME)
     @ValidDateTime
     private String datesave;
-
-    @Size(max = 20)
-    @Pattern(regexp = ValidationPatterns.ROOM_CODE)
-    private String room;
 
     public SaveMoveRequest() {
     }
@@ -91,13 +88,5 @@ public class SaveMoveRequest {
 
     public void setDatesave(String datesave) {
         this.datesave = datesave;
-    }
-
-    public String getRoom() {
-        return room;
-    }
-
-    public void setRoom(String room) {
-        this.room = room;
     }
 }

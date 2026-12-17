@@ -50,16 +50,15 @@ Save example (`POST /v1/games/save`):
   "playerName": "Jason",
   "symbol": "X",
   "location": 4,
-  "datesave": "2021-11-11 01:00:00",
-  "room": "ABCD1234"
+  "datesave": "2021-11-11 01:00:00"
 }
 ```
 
-Validation (`@Valid` request DTO): UUIDs, `symbol` is `X`/`O`, `location`
+Validation (`@Valid` request DTO): UUIDs, `playerName` is required
+(no commas/newlines, max 50 chars), `symbol` is `X`/`O`, `location`
 is a cell number 0–8, and `datesave` must be a real date/time in
 `yyyy-MM-dd HH:mm:ss` (e.g. `2026-02-30 25:00:00` is rejected).
-`playerName` and `room` are optional (no commas/newlines when present);
-they are stored as fields below and stay empty when omitted.
+The service also rejects a move onto an already occupied cell (400).
 
 ## Flat files
 
@@ -70,9 +69,10 @@ Records live in the folder set by `game.history.path` in
 <payara5>\glassfish\domains\domain1\records\
 ```
 
-- `<gameid>.txt` — one move per line:
-  `gameid,playerid,playerName,symbol,location,datesave,room`
-  (older five/six-field lines without `playerName`/`room` are still readable)
+- `<gameid>.txt` — one move per line, six fields:
+  `gameid,playerid,playerName,symbol,location,datesave`
+  (older five-field spec lines and seven-field lines with a trailing
+  room code are still readable)
 - `<playerid>.txt` — one `gameid` per line (each game once)
 
 ## Configuration (`WEB-INF/web.xml`)
