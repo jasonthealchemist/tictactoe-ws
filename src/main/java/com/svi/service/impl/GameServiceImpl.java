@@ -48,6 +48,7 @@ public class GameServiceImpl implements GameService {
                 request.getLocation(),
                 request.getDatesave());
 
+        validateIdsDoNotCollide(move);
         validateCellIsFree(move);
 
         playerRepository.addGameIfAbsent(move.getPlayerid(), move.getGameid());
@@ -92,5 +93,16 @@ public class GameServiceImpl implements GameService {
             list.add(new GameIdResponse(gameid));
         }
         return new ListResponse<>(list, ErrorMessages.RECORDS_FOUND);
+    }
+
+    private void validateIdsDoNotCollide(GameMove move) {
+        String gameid = move.getGameid();
+        String playerid = move.getPlayerid();
+
+        if (gameid.equals(playerid)
+                || gameRepository.gameExists(playerid)
+                || playerRepository.playerExists(gameid)) {
+            throw new InvalidRequestException(ErrorMessages.RECORD_NOT_SAVED);
+        }
     }
 }

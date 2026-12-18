@@ -6,8 +6,11 @@
   "variable": [
     { "key": "baseUrl", "value": "http://localhost:8080/tictactoe-ws/api" },
     { "key": "gameid", "value": "00000000-0000-4000-8000-000000000000" },
+    { "key": "gameid2", "value": "00000000-0000-4000-8000-000000000000" },
+    { "key": "gameidUpper", "value": "00000000-0000-4000-8000-000000000000" },
     { "key": "playerid", "value": "00000000-0000-4000-8000-000000000000" },
     { "key": "playerid2", "value": "00000000-0000-4000-8000-000000000000" },
+    { "key": "playerid3", "value": "00000000-0000-4000-8000-000000000000" },
     { "key": "now", "value": "2026-01-01 00:00:00" }
   ],
   "item": [
@@ -32,9 +35,13 @@
       "event": [
         { "listen": "prerequest", "script": { "type": "text/javascript", "exec": [
           "function uuid() { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; var v = c === 'x' ? r : (r & 0x3 | 0x8); return v.toString(16); }); }",
-          "pm.collectionVariables.set('gameid', uuid());",
+          "var gameid = uuid();",
+          "pm.collectionVariables.set('gameid', gameid);",
+          "pm.collectionVariables.set('gameidUpper', gameid.toUpperCase());",
+          "pm.collectionVariables.set('gameid2', uuid());",
           "pm.collectionVariables.set('playerid', uuid());",
           "pm.collectionVariables.set('playerid2', uuid());",
+          "pm.collectionVariables.set('playerid3', uuid());",
           "pm.collectionVariables.set('now', new Date().toISOString().slice(0, 19).replace('T', ' '));"
         ] } },
         { "listen": "test", "script": { "type": "text/javascript", "exec": [
@@ -71,6 +78,46 @@
         "url": "{{baseUrl}}/v1/games/save"
       },
       "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400 occupied cell', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().msg).to.eql('Record could not be saved.'); });"] } }]
+    },
+    {
+      "name": "Save identical game and player id - 400",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid2}}\",\"playerid\":\"{{gameid2}}\",\"playerName\":\"Jason\",\"symbol\":\"X\",\"location\":2,\"datesave\":\"{{now}}\"}" },
+        "url": "{{baseUrl}}/v1/games/save"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400 identical ids', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().msg).to.eql('Record could not be saved.'); });"] } }]
+    },
+    {
+      "name": "Save identical ids, different letter case - 400",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameidUpper}}\",\"playerid\":\"{{gameid}}\",\"playerName\":\"Jason\",\"symbol\":\"X\",\"location\":2,\"datesave\":\"{{now}}\"}" },
+        "url": "{{baseUrl}}/v1/games/save"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400 identical ids ignoring case', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().msg).to.eql('Record could not be saved.'); });"] } }]
+    },
+    {
+      "name": "Save game id equal to existing player id - 400",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{playerid}}\",\"playerid\":\"{{playerid3}}\",\"playerName\":\"Carlo\",\"symbol\":\"X\",\"location\":2,\"datesave\":\"{{now}}\"}" },
+        "url": "{{baseUrl}}/v1/games/save"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400 game id is an existing player id', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().msg).to.eql('Record could not be saved.'); });"] } }]
+    },
+    {
+      "name": "Save player id equal to existing game id - 400",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"gameid\":\"{{gameid2}}\",\"playerid\":\"{{gameid}}\",\"playerName\":\"Carlo\",\"symbol\":\"X\",\"location\":2,\"datesave\":\"{{now}}\"}" },
+        "url": "{{baseUrl}}/v1/games/save"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400 player id is an existing game id', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().msg).to.eql('Record could not be saved.'); });"] } }]
     },
     {
       "name": "Get player games - 200",

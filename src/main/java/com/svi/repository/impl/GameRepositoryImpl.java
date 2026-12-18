@@ -119,4 +119,10 @@ public class GameRepositoryImpl implements GameRepository {
             return null;
         }
     }
+
+    @Override
+    public synchronized boolean gameExists(String gameid) {
+        Path file = RecordFiles.resolve(appConfig.getRecordsPath(), gameid);
+        return RecordFiles.exists(file) && RecordFiles.isGameFile(file);
+    }
 }

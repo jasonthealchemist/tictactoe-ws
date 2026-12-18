@@ -51,4 +51,10 @@ public class PlayerRepositoryImpl implements PlayerRepository {
         }
         return ids;
     }
+
+    @Override
+    public synchronized boolean playerExists(String playerid) {
+        Path file = RecordFiles.resolve(appConfig.getRecordsPath(), playerid);
+        return RecordFiles.exists(file) && !RecordFiles.isGameFile(file);
+    }
 }

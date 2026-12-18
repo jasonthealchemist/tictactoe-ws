@@ -15,7 +15,22 @@ import java.util.List;
 
 public final class RecordFiles {
 
+    private static final String FIELD_SEPARATOR = ",";
+
     private RecordFiles() {
+    }
+
+    public static boolean exists(Path file) {
+        return Files.isRegularFile(file);
+    }
+
+    public static boolean isGameFile(Path file) {
+        for (String line : readLines(file)) {
+            if (!line.trim().isEmpty()) {
+                return line.contains(FIELD_SEPARATOR);
+            }
+        }
+        return false;
     }
 
     public static Path resolve(Path folder, String id) {

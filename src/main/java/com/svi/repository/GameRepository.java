@@ -11,4 +11,6 @@ public interface GameRepository {
     List<GameMove> findMoves(String gameid);
 
     List<String> findAllGameIds();
+
+    boolean gameExists(String gameid);
 }

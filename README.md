@@ -23,7 +23,8 @@ stay deployed on the same domain under its own context root.
 
 ## Endpoints
 
-All request/response bodies are JSON and every response contains `msg`.
+All request/response bodies are JSON and every response except
+`/v1/configs` contains `msg`.
 `gameid` / `playerid` path parameters are typed `UUID`s.
 
 | Method | Path | Purpose |
@@ -82,11 +83,15 @@ Records live in the folder set by `game.history.path` in
 | `game.history.path` | `.../domains/domain1/records` | Flat-file folder |
 | `cors.allowed.origins` | `http://localhost:5500,http://127.0.0.1:5500` | Browsers allowed by CORS (incl. preflight) |
 
+At startup these values are loaded into `AppConfig`; `GET /v1/configs`
+is served by `ConfigService` (the controller only delegates).
+
 ## Frontend
 
 `tictactoe-js` calls this service after every move
-(`POST /v1/games/save`) and shows the player's games/moves from the
-**HISTORY** screen on the landing page (spec §4).
+(`POST /v1/games/save`) and shows match history by player and by room,
+with the optional 2-second replay, from the **HISTORY** screen on the
+landing page (spec §4 + optional replay).
 
 ## Postman
 
