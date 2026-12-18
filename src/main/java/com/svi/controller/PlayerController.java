@@ -13,7 +13,7 @@ import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 import java.util.UUID;
 
-@Path("/v1/players")
+@Path("/v1/player")
 public class PlayerController {
 
     private final PlayerService playerService;

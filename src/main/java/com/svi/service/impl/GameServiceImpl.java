@@ -6,6 +6,7 @@ import com.svi.dto.response.ApiResponse;
 import com.svi.dto.response.GameIdResponse;
 import com.svi.dto.response.GameMoveResponse;
 import com.svi.dto.response.ListResponse;
+import com.svi.dto.response.PlayerOptionResponse;
 import com.svi.exceptions.InvalidRequestException;
 import com.svi.exceptions.RecordNotFoundException;
 import com.svi.mapper.GameMapper;
@@ -90,7 +91,17 @@ public class GameServiceImpl implements GameService {
     public ListResponse<GameIdResponse> getAllGames() {
         List<GameIdResponse> list = new ArrayList<>();
         for (String gameid : gameRepository.findAllGameIds()) {
-            list.add(new GameIdResponse(gameid));
+            GameIdResponse game = new GameIdResponse(gameid);
+            List<PlayerOptionResponse> players = new ArrayList<>();
+            for (GameMove move : gameRepository.findMoves(gameid)) {
+                boolean alreadyAdded = players.stream()
+                        .anyMatch(player -> player.getPlayerid().equals(move.getPlayerid()));
+                if (!alreadyAdded) {
+                    players.add(new PlayerOptionResponse(move.getPlayerid(), move.getPlayerName()));
+                }
+            }
+            game.setPlayers(players);
+            list.add(game);
         }
         return new ListResponse<>(list, ErrorMessages.RECORDS_FOUND);
     }
