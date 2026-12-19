@@ -6,6 +6,7 @@ public final class ValidationPatterns {
             + "-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$";
     public static final String DATE_TIME = "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$";
     public static final String PLAYER_NAME = "^[^,\\r\\n]+$";
+
     private ValidationPatterns() {
     }
 }

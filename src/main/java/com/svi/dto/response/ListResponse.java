@@ -21,9 +21,19 @@ public class ListResponse<T> extends ApiResponse {
         this.metadata = metadata;
     }
 
-    public List<T> getList() { return list; }
-    public void setList(List<T> list) { this.list = list; }
+    public List<T> getList() {
+        return list;
+    }
 
-    public MetadataResponse getMetadata() { return metadata; }
-    public void setMetadata(MetadataResponse metadata) { this.metadata = metadata; }
+    public void setList(List<T> list) {
+        this.list = list;
+    }
+
+    public MetadataResponse getMetadata() {
+        return metadata;
+    }
+
+    public void setMetadata(MetadataResponse metadata) {
+        this.metadata = metadata;
+    }
 }

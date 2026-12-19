@@ -13,7 +13,6 @@ import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 import java.util.UUID;
 
-/** Singular route retained to match the service specification. */
 @Path("/v1/game")
 public class GameDetailsController {
     private final GameService gameService;

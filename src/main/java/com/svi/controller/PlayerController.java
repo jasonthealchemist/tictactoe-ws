@@ -49,9 +49,13 @@ public class PlayerController {
             for (java.nio.file.Path file : files) {
                 String id = file.getFileName().toString().replaceFirst("\\.profile$", "");
                 List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
-                if (!lines.isEmpty()) players.add(new PlayerProfileResponse(id, lines.get(0)));
+                if (!lines.isEmpty()) {
+                    players.add(new PlayerProfileResponse(id, lines.get(0)));
+                }
             }
-        } catch (IOException e) { throw new StorageException("Could not list player profiles", e); }
+        } catch (IOException e) {
+            throw new StorageException("Could not list player profiles", e);
+        }
         return Response.ok(new ListResponse<>(players, ErrorMessages.RECORDS_FOUND)).build();
     }
 
@@ -61,8 +65,11 @@ public class PlayerController {
     @Produces(MediaType.APPLICATION_JSON)
     public Response register(@Valid RegisterPlayerRequest request) {
         java.nio.file.Path file = config.getRecordsPath().resolve(request.getPlayerid().toLowerCase() + ".profile");
-        try { Files.write(file, (request.getName().trim() + "\n").getBytes(StandardCharsets.UTF_8)); }
-        catch (IOException e) { throw new StorageException("Could not save player profile", e); }
+        try {
+            Files.write(file, (request.getName().trim() + "\n").getBytes(StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            throw new StorageException("Could not save player profile", e);
+        }
         return Response.ok(new ApiResponse("Player saved.")).build();
     }
 

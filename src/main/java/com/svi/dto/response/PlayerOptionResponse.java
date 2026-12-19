@@ -13,9 +13,19 @@ public class PlayerOptionResponse {
         this.playerName = playerName;
     }
 
-    public String getPlayerid() { return playerid; }
-    public void setPlayerid(String playerid) { this.playerid = playerid; }
+    public String getPlayerid() {
+        return playerid;
+    }
 
-    public String getPlayerName() { return playerName; }
-    public void setPlayerName(String playerName) { this.playerName = playerName; }
+    public void setPlayerid(String playerid) {
+        this.playerid = playerid;
+    }
+
+    public String getPlayerName() {
+        return playerName;
+    }
+
+    public void setPlayerName(String playerName) {
+        this.playerName = playerName;
+    }
 }
