@@ -21,11 +21,6 @@ public class SaveMoveRequest {
     @Pattern(regexp = ValidationPatterns.UUID)
     private String playerid;
 
-    @NotBlank
-    @Size(max = 50)
-    @Pattern(regexp = ValidationPatterns.PLAYER_NAME)
-    private String playerName;
-
     @NotNull
     private Symbol symbol;
 
@@ -56,14 +51,6 @@ public class SaveMoveRequest {
 
     public void setPlayerid(String playerid) {
         this.playerid = playerid;
-    }
-
-    public String getPlayerName() {
-        return playerName;
-    }
-
-    public void setPlayerName(String playerName) {
-        this.playerName = playerName;
     }
 
     public Symbol getSymbol() {

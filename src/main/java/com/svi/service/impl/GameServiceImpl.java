@@ -44,7 +44,7 @@ public class GameServiceImpl implements GameService {
         GameMove move = new GameMove(
                 request.getGameid().toLowerCase(),
                 request.getPlayerid().toLowerCase(),
-                request.getPlayerName().trim(),
+                "",
                 request.getSymbol(),
                 request.getLocation(),
                 request.getDatesave());

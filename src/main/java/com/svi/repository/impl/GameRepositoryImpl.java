@@ -41,7 +41,6 @@ public class GameRepositoryImpl implements GameRepository {
         String line = String.join(",",
                 move.getGameid(),
                 move.getPlayerid(),
-                move.getPlayerName(),
                 move.getSymbol().name(),
                 String.valueOf(move.getLocation()),
                 move.getDatesave());

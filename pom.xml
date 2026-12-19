@@ -11,7 +11,7 @@
 
     <name>tictactoe-ws</name>
     <description>
-        Tic Tac Toe web service (Jakarta EE 8 / Payara Micro): saves game moves to
+        Tic Tac Toe web service (Jakarta EE 8 / Payara): saves game moves to
         flat files and returns a player's game history. See README.md.
     </description>
 
