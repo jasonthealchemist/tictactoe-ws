@@ -5,6 +5,8 @@ import com.svi.config.AppConfig;
 import com.svi.dto.request.RegisterPlayerRequest;
 import com.svi.dto.response.ApiResponse;
 import com.svi.dto.response.PlayerProfileResponse;
+import com.svi.dto.response.ListResponse;
+import com.svi.constant.ErrorMessages;
 import com.svi.exceptions.StorageException;
 import com.svi.utils.Pagination;
 
@@ -50,7 +52,7 @@ public class PlayerController {
                 if (!lines.isEmpty()) players.add(new PlayerProfileResponse(id, lines.get(0)));
             }
         } catch (IOException e) { throw new StorageException("Could not list player profiles", e); }
-        return Response.ok(players).build();
+        return Response.ok(new ListResponse<>(players, ErrorMessages.RECORDS_FOUND)).build();
     }
 
     @POST

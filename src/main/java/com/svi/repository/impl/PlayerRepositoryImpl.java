@@ -10,6 +10,9 @@ import javax.inject.Inject;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.nio.charset.StandardCharsets;
+import java.io.IOException;
+import com.svi.exceptions.StorageException;
 
 @ApplicationScoped
 public class PlayerRepositoryImpl implements PlayerRepository {
@@ -56,5 +59,17 @@ public class PlayerRepositoryImpl implements PlayerRepository {
     public synchronized boolean playerExists(String playerid) {
         Path file = RecordFiles.resolve(appConfig.getRecordsPath(), playerid);
         return RecordFiles.exists(file) && !RecordFiles.isGameFile(file);
+    }
+
+    @Override
+    public synchronized String findPlayerName(String playerid) {
+        Path profile = appConfig.getRecordsPath().resolve(playerid + ".profile");
+        if (!RecordFiles.exists(profile)) return "Player";
+        try {
+            List<String> lines = java.nio.file.Files.readAllLines(profile, StandardCharsets.UTF_8);
+            return lines.isEmpty() || lines.get(0).trim().isEmpty() ? "Player" : lines.get(0).trim();
+        } catch (IOException e) {
+            throw new StorageException("Could not read player profile " + profile, e);
+        }
     }
 }

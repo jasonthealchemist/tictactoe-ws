@@ -8,6 +8,8 @@ public class GameSummaryResponse {
     private String playerO;
     private Integer totalMoves;
     private String datestart;
+    private String opponent;
+    private String result;
 
     public GameSummaryResponse() {
     }
@@ -29,4 +31,8 @@ public class GameSummaryResponse {
 
     public String getDatestart() { return datestart; }
     public void setDatestart(String datestart) { this.datestart = datestart; }
+    public String getOpponent() { return opponent; }
+    public void setOpponent(String opponent) { this.opponent = opponent; }
+    public String getResult() { return result; }
+    public void setResult(String result) { this.result = result; }
 }

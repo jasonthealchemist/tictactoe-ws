@@ -9,4 +9,6 @@ public interface PlayerRepository {
     List<String> findGameIds(String playerid);
 
     boolean playerExists(String playerid);
+
+    String findPlayerName(String playerid);
 }
