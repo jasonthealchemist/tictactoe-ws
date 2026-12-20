@@ -18,6 +18,7 @@ public class ContextInitializer implements ServletContextListener {
     private static final Logger LOGGER = Logger.getLogger(ContextInitializer.class.getName());
     private static final String HISTORY_PATH_PARAM = "game.history.path";
     private static final String DEFAULT_PATH = "records";
+    private static final String PAYARA_INSTANCE_ROOT = "com.sun.aas.instanceRoot";
 
     @Inject
     private AppConfig appConfig;
@@ -33,14 +34,22 @@ public class ContextInitializer implements ServletContextListener {
             configured = DEFAULT_PATH;
         }
 
-        Path recordsPath = Paths.get(configured.trim()).toAbsolutePath().normalize();
+        Path configuredPath = Paths.get(configured.trim());
+        Path recordsPath = configuredPath;
+        if (!configuredPath.isAbsolute()) {
+            String instanceRoot = System.getProperty(PAYARA_INSTANCE_ROOT);
+            if (instanceRoot != null && !instanceRoot.trim().isEmpty()) {
+                recordsPath = Paths.get(instanceRoot).resolve(configuredPath);
+            }
+        }
+        recordsPath = recordsPath.toAbsolutePath().normalize();
         try {
             Files.createDirectories(recordsPath);
         } catch (IOException e) {
-            LOGGER.log(Level.WARNING, "Could not create records folder " + recordsPath, e);
+            throw new IllegalStateException("Could not create records folder " + recordsPath, e);
         }
         appConfig.setRecordsPath(recordsPath);
-        appConfig.setGameHistoryPath(configured.trim());
+        appConfig.setGameHistoryPath(recordsPath.toString());
         LOGGER.info("Records folder: " + recordsPath);
     }
 

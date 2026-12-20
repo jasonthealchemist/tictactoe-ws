@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd">
     <context-param>
         <param-name>game.history.path</param-name>
-        <param-value>/records</param-value>
+        <param-value>records</param-value>
     </context-param>
 
     <context-param>
