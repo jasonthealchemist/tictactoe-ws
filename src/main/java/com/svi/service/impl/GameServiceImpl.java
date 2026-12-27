@@ -1,6 +1,6 @@
 package com.svi.service.impl;
 
-import com.svi.constant.ErrorMessages;
+import com.svi.enums.ErrorMessage;
 import com.svi.dto.request.SaveMoveRequest;
 import com.svi.dto.response.ApiResponse;
 import com.svi.dto.response.GameIdResponse;
@@ -55,7 +55,7 @@ public class GameServiceImpl implements GameService {
         playerRepository.addGameIfAbsent(move.getPlayerid(), move.getGameid());
         gameRepository.saveMove(move);
 
-        return new ApiResponse(ErrorMessages.RECORD_SAVED);
+        return new ApiResponse(SuccessMessage.RECORD_SAVED.getMessage());
     }
 
     private void validateCellIsFree(GameMove move) {
@@ -69,7 +69,7 @@ public class GameServiceImpl implements GameService {
 
         for (GameMove saved : moves) {
             if (saved.getLocation() == move.getLocation()) {
-                throw new InvalidRequestException(ErrorMessages.RECORD_NOT_SAVED);
+                throw new InvalidRequestException(ErrorMessage.RECORD_NOT_SAVED.getMessage());
             }
         }
     }
@@ -85,7 +85,7 @@ public class GameServiceImpl implements GameService {
             move.setPlayerName(playerName(move));
             list.add(GameMapper.toMoveResponse(move));
         }
-        return new ListResponse<>(list, ErrorMessages.RECORDS_FOUND);
+        return new ListResponse<>(list, SuccessMessage.RECORDS_FOUND.getMessage());
     }
 
     @Override
@@ -119,7 +119,7 @@ public class GameServiceImpl implements GameService {
             game.setResult(winner == null ? "INCOMPLETE" : winner.isEmpty() ? "DRAW" : winner + " WON");
             list.add(game);
         }
-        return new ListResponse<>(list, ErrorMessages.RECORDS_FOUND);
+        return new ListResponse<>(list, SuccessMessage.RECORDS_FOUND.getMessage());
     }
 
     private String playerName(GameMove move) {
@@ -164,7 +164,7 @@ public class GameServiceImpl implements GameService {
         if (gameid.equals(playerid)
                 || gameRepository.gameExists(playerid)
                 || playerRepository.playerExists(gameid)) {
-            throw new InvalidRequestException(ErrorMessages.RECORD_NOT_SAVED);
+            throw new InvalidRequestException(ErrorMessage.RECORD_NOT_SAVED.getMessage());
         }
     }
 }

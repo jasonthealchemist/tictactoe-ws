@@ -1,6 +1,6 @@
 package com.svi.service.impl;
 
-import com.svi.constant.ErrorMessages;
+import com.svi.enums.SuccessMessage;
 import com.svi.dto.response.GameSummaryResponse;
 import com.svi.dto.response.ListResponse;
 import com.svi.dto.response.MetadataResponse;
@@ -53,7 +53,7 @@ public class PlayerServiceImpl implements PlayerService {
         }
 
         MetadataResponse metadata = new MetadataResponse(page, effectiveSize, total, totalPages);
-        return new ListResponse<>(list, metadata, ErrorMessages.RECORDS_FOUND);
+        return new ListResponse<>(list, metadata, SuccessMessage.RECORDS_FOUND.getMessage());
     }
 
     private GameSummaryResponse summarize(String gameid, int gameNumber, String selectedPlayerId) {

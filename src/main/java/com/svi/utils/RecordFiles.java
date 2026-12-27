@@ -1,6 +1,6 @@
 package com.svi.utils;
 
-import com.svi.constant.ErrorMessages;
+import com.svi.enums.ErrorMessage;
 import com.svi.exceptions.InvalidRequestException;
 import com.svi.exceptions.RecordNotFoundException;
 import com.svi.exceptions.StorageException;
@@ -36,7 +36,7 @@ public final class RecordFiles {
     public static Path resolve(Path folder, String id) {
         Path file = folder.resolve(id + ".txt").normalize();
         if (!file.startsWith(folder)) {
-            throw new InvalidRequestException(ErrorMessages.RECORD_NOT_SAVED);
+            throw new InvalidRequestException(ErrorMessage.RECORD_NOT_SAVED.getMessage());
         }
         return file;
     }
@@ -55,7 +55,7 @@ public final class RecordFiles {
         try {
             return Files.readAllLines(file, StandardCharsets.UTF_8);
         } catch (NoSuchFileException e) {
-            throw new RecordNotFoundException(ErrorMessages.RECORD_NOT_FOUND);
+            throw new RecordNotFoundException(ErrorMessage.RECORD_NOT_FOUND.getMessage());
         } catch (IOException e) {
             throw new StorageException("Could not read " + file, e);
         }

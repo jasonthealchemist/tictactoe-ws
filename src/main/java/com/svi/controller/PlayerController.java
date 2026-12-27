@@ -6,7 +6,7 @@ import com.svi.dto.request.RegisterPlayerRequest;
 import com.svi.dto.response.ApiResponse;
 import com.svi.dto.response.PlayerProfileResponse;
 import com.svi.dto.response.ListResponse;
-import com.svi.constant.ErrorMessages;
+import com.svi.enums.SuccessMessage;
 import com.svi.exceptions.StorageException;
 import com.svi.utils.Pagination;
 
@@ -56,7 +56,7 @@ public class PlayerController {
         } catch (IOException e) {
             throw new StorageException("Could not list player profiles", e);
         }
-        return Response.ok(new ListResponse<>(players, ErrorMessages.RECORDS_FOUND)).build();
+        return Response.ok(new ListResponse<>(players, SuccessMessage.RECORDS_FOUND.getMessage())).build();
     }
 
     @POST
@@ -70,7 +70,7 @@ public class PlayerController {
         } catch (IOException e) {
             throw new StorageException("Could not save player profile", e);
         }
-        return Response.ok(new ApiResponse("Player saved.")).build();
+        return Response.ok(new ApiResponse(SuccessMessage.PLAYER_SAVED.getMessage())).build();
     }
 
     @GET

@@ -1,6 +1,6 @@
 package com.svi.mapper;
 
-import com.svi.constant.ErrorMessages;
+import com.svi.enums.ErrorMessage;
 import com.svi.dto.response.ApiResponse;
 
 import javax.validation.ConstraintViolation;
@@ -25,7 +25,7 @@ public class ConstraintViolationMapper implements ExceptionMapper<ConstraintViol
         }
         return Response.status(Response.Status.BAD_REQUEST)
                 .type(MediaType.APPLICATION_JSON)
-                .entity(new ApiResponse(ErrorMessages.RECORD_NOT_SAVED))
+                .entity(new ApiResponse(ErrorMessage.RECORD_NOT_SAVED.getMessage()))
                 .build();
     }
 }

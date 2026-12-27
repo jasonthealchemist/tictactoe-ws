@@ -1,6 +1,6 @@
 package com.svi.mapper;
 
-import com.svi.constant.ErrorMessages;
+import com.svi.enums.ErrorMessage;
 import com.svi.dto.response.ApiResponse;
 
 import javax.json.JsonException;
@@ -24,9 +24,9 @@ public class GlobalExceptionMapper implements ExceptionMapper<Throwable> {
             int status = ((WebApplicationException) e).getResponse().getStatus();
             if (status < 500) {
                 Response.Status known = Response.Status.fromStatusCode(status);
-                String msg = status == 404 ? ErrorMessages.RECORD_NOT_FOUND
-                        : status == 400 ? ErrorMessages.RECORD_NOT_SAVED
-                        : known != null ? known.getReasonPhrase() : ErrorMessages.RECORD_NOT_SAVED;
+                String msg = status == 404 ? ErrorMessage.RECORD_NOT_FOUND.getMessage()
+                        : status == 400 ? ErrorMessage.RECORD_NOT_SAVED.getMessage()
+                        : known != null ? known.getReasonPhrase() : ErrorMessage.RECORD_NOT_SAVED.getMessage();
                 return build(status, msg);
             }
         }
@@ -34,7 +34,7 @@ public class GlobalExceptionMapper implements ExceptionMapper<Throwable> {
         for (Throwable t = e; t != null; t = t.getCause()) {
             if (t instanceof JsonbException || t instanceof JsonException) {
                 LOGGER.log(Level.WARNING, "Bad request body: " + t.getMessage());
-                return build(400, ErrorMessages.RECORD_NOT_SAVED);
+                return build(400, ErrorMessage.RECORD_NOT_SAVED.getMessage());
             }
             if (t.getCause() == t) {
                 break;
@@ -42,7 +42,7 @@ public class GlobalExceptionMapper implements ExceptionMapper<Throwable> {
         }
 
         LOGGER.log(Level.SEVERE, "Unexpected exception", e);
-        return build(500, ErrorMessages.UNEXPECTED_EXCEPTION);
+        return build(500, ErrorMessage.UNEXPECTED_EXCEPTION.getMessage());
     }
 
     private Response build(int status, String msg) {
