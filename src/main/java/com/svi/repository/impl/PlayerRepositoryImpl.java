@@ -64,7 +64,9 @@ public class PlayerRepositoryImpl implements PlayerRepository {
     @Override
     public synchronized String findPlayerName(String playerid) {
         Path profile = appConfig.getRecordsPath().resolve(playerid + ".profile");
-        if (!RecordFiles.exists(profile)) return "Player";
+        if (!RecordFiles.exists(profile)) {
+            return "Player";
+        }
         try {
             List<String> lines = java.nio.file.Files.readAllLines(profile, StandardCharsets.UTF_8);
             return lines.isEmpty() || lines.get(0).trim().isEmpty() ? "Player" : lines.get(0).trim();

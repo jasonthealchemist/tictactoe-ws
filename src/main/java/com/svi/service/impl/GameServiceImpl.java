@@ -103,12 +103,18 @@ public class GameServiceImpl implements GameService {
                 if (!alreadyAdded) {
                     players.add(new PlayerOptionResponse(move.getPlayerid(), name));
                 }
-                if ("X".equals(move.getSymbol().name()) && game.getPlayerX() == null) game.setPlayerX(name);
-                if ("O".equals(move.getSymbol().name()) && game.getPlayerO() == null) game.setPlayerO(name);
+                if ("X".equals(move.getSymbol().name()) && game.getPlayerX() == null) {
+                    game.setPlayerX(name);
+                }
+                if ("O".equals(move.getSymbol().name()) && game.getPlayerO() == null) {
+                    game.setPlayerO(name);
+                }
             }
             game.setPlayers(players);
             game.setTotalMoves(moves.size());
-            if (!moves.isEmpty()) game.setDatestart(moves.get(0).getDatesave());
+            if (!moves.isEmpty()) {
+                game.setDatestart(moves.get(0).getDatesave());
+            }
             String winner = winnerOf(moves);
             game.setResult(winner == null ? "INCOMPLETE" : winner.isEmpty() ? "DRAW" : winner + " WON");
             list.add(game);
@@ -123,13 +129,31 @@ public class GameServiceImpl implements GameService {
 
     private String winnerOf(List<GameMove> moves) {
         String[] board = new String[9];
-        for (GameMove move : moves) board[move.getLocation()] = move.getSymbol().name();
-        int[][] lines = {{0,1,2},{3,4,5},{6,7,8},{0,3,6},{1,4,7},{2,5,8},{0,4,8},{2,4,6}};
-        for (int[] line : lines) {
-            if (board[line[0]] != null && board[line[0]].equals(board[line[1]]) && board[line[1]].equals(board[line[2]]))
-                return board[line[0]];
+        for (GameMove move : moves) {
+            board[move.getLocation()] = move.getSymbol().name();
         }
-        for (String cell : board) if (cell == null) return null;
+        int[][] lines = {
+                {0, 1, 2},
+                {3, 4, 5},
+                {6, 7, 8},
+                {0, 3, 6},
+                {1, 4, 7},
+                {2, 5, 8},
+                {0, 4, 8},
+                {2, 4, 6}
+        };
+        for (int[] line : lines) {
+            if (board[line[0]] != null
+                    && board[line[0]].equals(board[line[1]])
+                    && board[line[1]].equals(board[line[2]])) {
+                return board[line[0]];
+            }
+        }
+        for (String cell : board) {
+            if (cell == null) {
+                return null;
+            }
+        }
         return "";
     }
 

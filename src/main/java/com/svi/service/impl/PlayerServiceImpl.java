@@ -83,13 +83,31 @@ public class PlayerServiceImpl implements PlayerService {
 
     private String winnerOf(List<GameMove> moves) {
         String[] board = new String[9];
-        for (GameMove move : moves) board[move.getLocation()] = move.getSymbol().name();
-        int[][] lines = {{0,1,2},{3,4,5},{6,7,8},{0,3,6},{1,4,7},{2,5,8},{0,4,8},{2,4,6}};
-        for (int[] line : lines) {
-            if (board[line[0]] != null && board[line[0]].equals(board[line[1]]) && board[line[1]].equals(board[line[2]]))
-                return board[line[0]];
+        for (GameMove move : moves) {
+            board[move.getLocation()] = move.getSymbol().name();
         }
-        for (String cell : board) if (cell == null) return null;
+        int[][] lines = {
+                {0, 1, 2},
+                {3, 4, 5},
+                {6, 7, 8},
+                {0, 3, 6},
+                {1, 4, 7},
+                {2, 5, 8},
+                {0, 4, 8},
+                {2, 4, 6}
+        };
+        for (int[] line : lines) {
+            if (board[line[0]] != null
+                    && board[line[0]].equals(board[line[1]])
+                    && board[line[1]].equals(board[line[2]])) {
+                return board[line[0]];
+            }
+        }
+        for (String cell : board) {
+            if (cell == null) {
+                return null;
+            }
+        }
         return "";
     }
 }
